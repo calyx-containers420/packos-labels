@@ -1,6 +1,6 @@
 ---
 name: integration-setup
-description: Set up infrastructure for a PackOS customer or manufacturer, register ERP, EDI, prepress and file connections, compare ERP customer and SKU identifiers, and verify individual artwork imports or recurring folders from Google Drive, OneDrive or Dropbox.
+description: Set up infrastructure for a PackOS customer or manufacturer, register ERP, EDI, prepress and file connections, prepare and reconcile ERP purchase-order and inventory EDI tests, compare ERP customer and SKU identifiers, and verify individual artwork imports or recurring folders from Google Drive, OneDrive or Dropbox.
 ---
 
 Confirm the workspace displayed in PackOS and the administrator's intended systems. Use the connected PackOS tools and the host's authorized browser. Ask for non-secret system names and the identity of one approved test file. Keep credentials, provider sign-in and secret-manager entries in the administrator's session.
@@ -20,6 +20,12 @@ python3 scripts/prepare_erp_sample.py export.csv --customer-column "LT Customer"
 ```
 
 The path is relative to this skill's directory. The helper prints the `sample` argument, reading up to 100 CSV records. Keep SKU case and product-number leading zeroes. Check tool discovery for the `sample` argument on `packos_manufacturer_mappings`. Call it with the confirmed manufacturer workspace and the extracted sample. Report the matched count and the one-based record numbers and reasons that need review. A duplicate check covers the supplied sample. Confirm the result has `state: mapping_preview` before reporting a comparison. If the gateway lacks this capability, report that only sample preparation is available. Only a separately authorized mapping change or quote rehearsal should cause a write.
+
+**EDI orders and inventory.** Use `packos_prepare_erp_edi` with the intended workspace and either `ordering` or `inventory`. Open its native ERP connection page. Confirm the signed-in company, existing partner, route and test status. Use the private form for the ERP, provider, AS2 or mailbox details. A provider request sends a message, so let the administrator review it before submission.
+
+For a sample, use the partner’s agreed 004010 TEST ISA and GS IDs, a reserved interchange control, UTC time, a TEST reference and approved rows. Save the returned X12 as the suggested .edi file. An 850 has buyer SKU, PO line, quantity, unit and USD unit price. For a case line provide the number of eaches per case. An 846 has one warehouse, buyer SKUs, units, on-hand and available quantities. Send only when the administrator authorizes the identified TEST route. Check the previous control before retrying a delivery with an uncertain outcome.
+
+Read the receiving document separately and pass its fields to `packos_compare_edi_test_receipt` alongside the source sample. Keep zero counts and leading zeros in identifiers. Report missing, unexpected or differing lines. Follow the 850 through Vault’s Test answers and the ERP’s receipt of the agreed 855, 856 and 810. For the 846, use the partner-specific inventory advice record. A functional acknowledgment confirms receipt at the EDI level. Updating Vault stock or enabling production ordering requires separate evidence and a separate action. If the receiver detail or an IT tool is unavailable, report the last observed milestone.
 
 **Manufacturer estimating.** For LabelTraxx use the manufacturer-setup skill. After enrollment call `packos_manufacturer_state` with `resume: true`. Use the returned next step and current connection generation. A queued import should be followed through its existing receipt. When checking a previously reviewed ticket, use its original company and reference.
 

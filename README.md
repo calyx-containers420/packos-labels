@@ -70,3 +70,5 @@ For recurring artwork, ask “Connect our artwork folder and verify the next rev
 For an ERP sample, ask “Compare these customer numbers and SKUs with our manufacturer mappings.” The integration skill can prepare the identifier columns locally from a CSV. On a gateway that offers mapping previews, it reports exact matches and which source records need review.
 
 In Claude Code, use `/packos-labels:resume-test-ticket` to follow an already approved manufacturer test. In Claude.ai, ask “What happened to our test ticket?” with its original workspace, company and test reference. The receipt reports the recorded writer state. On an enabled gateway it can briefly follow the same run for a verified external ticket ID.
+
+IT Connect can prepare X12 004010 TEST purchase orders (850) and warehouse inventory advice (846) on a gateway with the ERP EDI tools enabled. Open the signed-in ERP connection, reconcile a test file against its receiving record, and follow order acknowledgments, ship notices and invoices in the ERP.

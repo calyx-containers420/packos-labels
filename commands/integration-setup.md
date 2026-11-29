@@ -1,5 +1,5 @@
 ---
-description: Set up workspace systems and verify artwork imports or recurring folders
+description: Set up workspace systems and verify ERP purchase orders, inventory advice, artwork imports or recurring folders
 disable-model-invocation: true
 ---
 
